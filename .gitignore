@@ -1,0 +1,15 @@
+# Go
+*.exe
+*.test
+/vendor/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+tmp/
