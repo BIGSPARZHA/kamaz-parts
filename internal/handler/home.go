@@ -1,21 +1,16 @@
 package handler
 
 import (
-	"html/template"
 	"net/http"
 )
 
 type HomeHandler struct {
-	tmpl *template.Template
+	renderer Renderer
 }
 
-func NewHomeHandler() *HomeHandler {
-	tmpl := template.Must(
-		template.ParseFiles("templates/index.html"),
-	)
-
+func NewHomeHandler(renderer Renderer) *HomeHandler {
 	return &HomeHandler{
-		tmpl: tmpl,
+		renderer: renderer,
 	}
 }
 
@@ -30,7 +25,7 @@ func (h *HomeHandler) Index(
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
-	err := h.tmpl.Execute(w, nil)
+	err := h.renderer.Render(w, "index.html", nil)
 	if err != nil {
 		http.Error(
 			w,

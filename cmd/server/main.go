@@ -6,14 +6,20 @@ import (
 	"os"
 
 	"kamaz-parts/internal/handler"
+	"kamaz-parts/internal/view"
 )
 
 func main() {
 	mux := http.NewServeMux()
 
-	homeHandler := handler.NewHomeHandler()
-	catalogHandler := handler.NewCatalogHandler()
-	contactsHandler := handler.NewContactsHandler()
+	renderer, err := view.NewTemplateRenderer()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	homeHandler := handler.NewHomeHandler(renderer)
+	catalogHandler := handler.NewCatalogHandler(renderer)
+	contactsHandler := handler.NewContactsHandler(renderer)
 
 	mux.HandleFunc("GET /", homeHandler.Index)
 	mux.HandleFunc("GET /catalog", catalogHandler.Index)

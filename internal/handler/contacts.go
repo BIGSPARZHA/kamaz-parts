@@ -1,21 +1,16 @@
 package handler
 
 import (
-	"html/template"
 	"net/http"
 )
 
 type ContactsHandler struct {
-	tmpl *template.Template
+	renderer Renderer
 }
 
-func NewContactsHandler() *ContactsHandler {
-	tmpl := template.Must(
-		template.ParseFiles("templates/contacts.html"),
-	)
-
+func NewContactsHandler(renderer Renderer) *ContactsHandler {
 	return &ContactsHandler{
-		tmpl: tmpl,
+		renderer: renderer,
 	}
 }
 
@@ -30,7 +25,7 @@ func (h *ContactsHandler) Index(
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
-	err := h.tmpl.Execute(w, nil)
+	err := h.renderer.Render(w, "contacts.html", nil)
 	if err != nil {
 		http.Error(
 			w,

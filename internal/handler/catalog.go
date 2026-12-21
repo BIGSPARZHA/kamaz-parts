@@ -1,21 +1,16 @@
 package handler
 
 import (
-	"html/template"
 	"net/http"
 )
 
 type CatalogHandler struct {
-	tmpl *template.Template
+	renderer Renderer
 }
 
-func NewCatalogHandler() *CatalogHandler {
-	tmpl := template.Must(
-		template.ParseFiles("templates/catalog.html"),
-	)
-
+func NewCatalogHandler(renderer Renderer) *CatalogHandler {
 	return &CatalogHandler{
-		tmpl: tmpl,
+		renderer: renderer,
 	}
 }
 
@@ -30,7 +25,7 @@ func (h *CatalogHandler) Index(
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
-	err := h.tmpl.Execute(w, nil)
+	err := h.renderer.Render(w, "catalog.html", nil)
 	if err != nil {
 		http.Error(
 			w,
