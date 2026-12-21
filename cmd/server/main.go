@@ -5,12 +5,23 @@ import (
 	"net/http"
 	"os"
 
+	"kamaz-parts/internal/database"
 	"kamaz-parts/internal/handler"
 	"kamaz-parts/internal/view"
 )
 
 func main() {
 	mux := http.NewServeMux()
+
+	dbUser := os.Getenv("DB_USER")
+	dbPassword := os.Getenv("DB_PASSWORD")
+	dsn := "postgres://" + dbUser + ":" + dbPassword + "@localhost:5432/kamaz_parts?sslmode=disable"
+	db, err := database.NewPostgresDB(dsn)
+	if err != nil {
+		log.Fatal("Database connection failed: ", err)
+	}
+	defer db.Close()
+	log.Println("Database connected successfully!")
 
 	renderer, err := view.NewTemplateRenderer()
 	if err != nil {
