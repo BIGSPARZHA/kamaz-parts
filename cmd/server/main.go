@@ -12,8 +12,12 @@ func main() {
 	mux := http.NewServeMux()
 
 	homeHandler := handler.NewHomeHandler()
+	catalogHandler := handler.NewCatalogHandler()
+	contactsHandler := handler.NewContactsHandler()
 
 	mux.HandleFunc("GET /", homeHandler.Index)
+	mux.HandleFunc("GET /catalog", catalogHandler.Index)
+	mux.HandleFunc("GET /contacts", contactsHandler.Index)
 
 	fileServer := http.FileServer(http.Dir("static"))
 	mux.Handle("GET /static/", http.StripPrefix("/static/", fileServer))
