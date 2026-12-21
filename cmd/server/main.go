@@ -8,9 +8,15 @@ import (
 	"kamaz-parts/internal/database"
 	"kamaz-parts/internal/handler"
 	"kamaz-parts/internal/view"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	if err := godotenv.Load(); err != nil {
+		log.Fatal("Error loading .env file: ", err)
+	}
+
 	mux := http.NewServeMux()
 
 	dbUser := os.Getenv("DB_USER")
