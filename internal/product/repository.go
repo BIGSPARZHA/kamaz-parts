@@ -33,7 +33,7 @@ func (r *PostgresRepository) GetAll(
 ) ([]Product, error) {
 	rows, err := r.db.QueryContext(
 		ctx,
-		"SELECT id, name, article, description, price, stock_quantity, image_url FROM products ORDER BY id LIMIT $1 OFFSET $2;",
+		"SELECT id, name, COALESCE(article, ''), description, price, stock_quantity, image_url FROM products ORDER BY id LIMIT $1 OFFSET $2;",
 		limit,
 		offset,
 	)
@@ -101,7 +101,7 @@ func (r *PostgresRepository) Search(
 ) ([]Product, error) {
 	rows, err := r.db.QueryContext(
 		ctx,
-		"SELECT id, name, article, description, price, stock_quantity, image_url FROM products WHERE name ILIKE $1 OR article ILIKE $1 ORDER BY id LIMIT $2 OFFSET $3;",
+		"SELECT id, name, COALESCE(article, ''), description, price, stock_quantity, image_url FROM products WHERE name ILIKE $1 OR article ILIKE $1 ORDER BY id LIMIT $2 OFFSET $3;",
 		"%"+query+"%",
 		limit,
 		offset,
@@ -163,7 +163,7 @@ func (r *PostgresRepository) GetByID(ctx context.Context, id int64) (Product, er
 	var p Product
 	err := r.db.QueryRowContext(
 		ctx,
-		"SELECT id, name, article, description, price, stock_quantity, image_url FROM products WHERE id = $1;",
+		"SELECT id, name, COALESCE(article, ''), description, price, stock_quantity, image_url FROM products WHERE id = $1;",
 		id,
 	).Scan(
 		&p.ID,
