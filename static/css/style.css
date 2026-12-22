@@ -140,6 +140,7 @@ footer {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 25px;
+    align-items: stretch;
 }
 
 .product-card {
@@ -149,6 +150,9 @@ footer {
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
     width: 100%;
     max-width: 400px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .product-placeholder {
@@ -407,4 +411,36 @@ footer {
 
 .call-button:hover {
     background: #d9650d;
+}
+
+.product-card-link {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+.product-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-info h3 {
+    min-height: 2.8em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.product-info p:nth-of-type(2) {
+    min-height: 4.5em;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-bottom {
+    margin-top: auto;
 }

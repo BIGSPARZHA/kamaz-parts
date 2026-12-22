@@ -44,7 +44,7 @@
             <div class="catalog-grid">
 
                  {{range .Products}}
-                <a href="/catalog/{{.ID}}" class="product-card-link">
+                <a href="/catalog/{{.ID}}?page={{$.CurrentPage}}&q={{urlquery $.Query}}" class="product-card-link">
                     <article class="product-card">
 
                         <div class="product-placeholder">
