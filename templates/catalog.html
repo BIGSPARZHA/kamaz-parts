@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -30,58 +31,73 @@
                 Запасные части и комплектующие для автомобилей КАМАЗ.
                 Подберите необходимые детали для вашего автомобиля.
             </p>
-
+            <form action="/catalog" method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Введите название или артикул запчасти..."
+                    value="{{.Query}}"
+                >
+                <button type="submit">Найти</button>
+            </form>
+            
             <div class="catalog-grid">
 
-                <article class="product-card">
-                    <div class="product-placeholder">
-                        <span>ФИЛЬТР</span>
-                    </div>
+                 {{range .Products}}
+                <a href="/catalog/{{.ID}}" class="product-card-link">
+                    <article class="product-card">
 
-                    <div class="product-info">
-                        <h3>Фильтр масляный</h3>
-                        <p>Артикул: 7405-1012040</p>
-                        <p>Производитель: Arcada</p>
-                        <div class="product-bottom">
-                            <strong>1 250,50 ₽</strong>
-                            <span>В наличии</span>
+                        <div class="product-placeholder">
+                            <span>ЗАПЧАСТЬ</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>{{.Name}}</h3>
+
+                            <p>Артикул: {{.Article}}</p>
+
+                            <p>{{.Description}}</p>
+
+                            <div class="product-bottom">
+                                
+
+                            <span>
+                                {{if gt .StockQuantity 0}}
+                                    В наличии
+                                {{else}}
+                                    Нет в наличии
+                                {{end}}
+                            </span>
                         </div>
                     </div>
                 </article>
+            </a>
+            {{else}}
+                <p>По вашему запросу ничего не найдено.</p>
+            {{end}}
+</div>
 
-                <article class="product-card">
-                    <div class="product-placeholder">
-                        <span>ФИЛЬТР</span>
-                    </div>
+{{if gt .TotalPages 1}}
+<nav class="pagination">
 
-                    <div class="product-info">
-                        <h3>Фильтр воздушный</h3>
-                        <p>Артикул: 7426-1012042</p>
-                        <p>Производитель: Arcada</p>
-                        <div class="product-bottom">
-                            <strong>829 ₽</strong>
-                            <span>В наличии</span>
-                        </div>
-                    </div>
-                </article>
+    {{if gt .CurrentPage 1}}
+        <a href="/catalog?page={{.PreviousPage}}{{if .Query}}&q={{urlquery .Query}}{{end}}">
+            ← Назад
+        </a>
+    {{end}}
 
-                <article class="product-card">
-                    <div class="product-placeholder">
-                        <span>ФИЛЬТР</span>
-                    </div>
+    <span>
+        Страница {{.CurrentPage}} из {{.TotalPages}}
+    </span>
 
-                    <div class="product-info">
-                        <h3>Фильтр топливный</h3>
-                        <p>Артикул: 7405-1012041</p>
-                        <p>Производитель: Arcada</p>
-                        <div class="product-bottom">
-                            <strong>950 ₽</strong>
-                            <span>В наличии</span>
-                        </div>
-                    </div>
-                </article>
+    {{if lt .CurrentPage .TotalPages}}
+        <a href="/catalog?page={{.NextPage}}{{if .Query}}&q={{urlquery .Query}}{{end}}">
+            Вперёд →
+        </a>
+    {{end}}
 
-            </div>
+</nav>
+{{end}}
         </section>
     </main>
 

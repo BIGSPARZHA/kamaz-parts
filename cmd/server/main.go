@@ -7,6 +7,7 @@ import (
 
 	"kamaz-parts/internal/database"
 	"kamaz-parts/internal/handler"
+	"kamaz-parts/internal/product"
 	"kamaz-parts/internal/view"
 
 	"github.com/joho/godotenv"
@@ -34,12 +35,16 @@ func main() {
 		log.Fatal(err)
 	}
 
+	repository := product.NewPostgresRepository(db)
+
+	productHandler := handler.NewProductHandler(renderer, repository)
 	homeHandler := handler.NewHomeHandler(renderer)
-	catalogHandler := handler.NewCatalogHandler(renderer)
+	catalogHandler := handler.NewCatalogHandler(renderer, repository)
 	contactsHandler := handler.NewContactsHandler(renderer)
 
 	mux.HandleFunc("GET /", homeHandler.Index)
 	mux.HandleFunc("GET /catalog", catalogHandler.Index)
+	mux.HandleFunc("GET /catalog/{id}", productHandler.Index)
 	mux.HandleFunc("GET /contacts", contactsHandler.Index)
 
 	fileServer := http.FileServer(http.Dir("static"))

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{.Product.Name}} — KAMAZ Parts</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <h1>KAMAZ <span>PARTS</span></h1>
+
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/catalog">Каталог</a>
+                <a href="/contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-page container">
+            <a href="/catalog" class="back-link">
+                ← Вернуться в каталог
+            </a>
+
+            <div class="product-detail">
+                <div class="product-detail-placeholder">
+                    <span>ЗАПЧАСТЬ</span>
+                </div>
+
+                <div class="product-detail-info">
+                    <h2>{{.Product.Name}}</h2>
+
+                    <p class="product-article">
+                        Артикул: {{.Product.Article}}
+                    </p>
+
+                    <p class="product-description">
+                        {{.Product.Description}}
+                    </p>
+
+                    <div class="product-detail-bottom">
+                        {{if gt .Product.StockQuantity 0}}
+                            <span class="in-stock">
+                                В наличии
+                            </span>
+                        {{else}}
+                            <span class="out-of-stock">
+                                Нет в наличии
+                            </span>
+                        {{end}}
+                    </div>
+
+                    <a href="tel:+79884755050" class="call-button">
+                        Позвонить
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>KAMAZ Parts</p>
+        </div>
+    </footer>
+
+</body>
+</html>
